@@ -102,6 +102,20 @@ class ClickCycle: NSObject {
         guard let state = state else { return false }
         return state.button == ButtonNumber(truncating: button)
     }
+
+    func cancelPress(device: Device, button: NSNumber) {
+        if isActiveFor(device: device.uniqueID(), button: button) {
+            kill()
+        }
+        notifyRelease(for: ButtonNumber(truncating: button))
+    }
+
+    private func notifyRelease(for button: ButtonNumber) {
+        if let callbacks = releaseCallbacks[button] {
+            for callback in callbacks { callback() }
+            releaseCallbacks.removeValue(forKey: button)
+        }
+    }
     
     func handleClick(device: Device, button: ButtonNumber, downNotUp mouseDown: Bool, maxClickLevel: Int, triggerCallback: @escaping ClickCycleTriggerCallback) {
         
@@ -110,11 +124,7 @@ class ClickCycle: NSObject {
         ///
         
         if !mouseDown {
-            if let callbacks = releaseCallbacks[button] {
-                for c in callbacks { c() }
-                releaseCallbacks.removeValue(forKey: button)
-                
-            }
+            notifyRelease(for: button)
         }
         
         ///

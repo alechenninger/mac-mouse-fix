@@ -22,7 +22,7 @@
 
 - (void)applicationWillTerminate:(NSNotification *)notification {
     /// This doesn't seem to get called when the Helper is terminated through launchd.
-    /// Opus 5.5: For that we'd have to catch the `SIGTERM` UNIX signal. (See UNIXSignals.m – currently we don't catch it, since there's no cleanup to do) [Sep 2026]
+    /// Device cleanup for launchd shutdown is handled by UNIXSignals.m.
 }
 
 @end

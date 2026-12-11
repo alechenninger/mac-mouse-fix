@@ -24,6 +24,7 @@
 
 #import "Scroll.h"
 #import "ButtonInputReceiver.h"
+#import "LogitechLiftButtons.h"
 #import "Config.h"
 #import "PointerSpeed.h"
 
@@ -286,6 +287,7 @@ static void handleDeviceMatching(void *context, IOReturn result, void *sender, I
         //[ReactiveDeviceManager.shared handleAttachedDevicesDidChange];
         allowNestedReadOrWrite() /// [Sep 2026] SwitchMaster reads our state back (`someDeviceHasScrollWheel`, `maxButtonNumberAmongDevices`, etc.)
         SwitchMaster_AttachedDevicesChanged(_attachedDevices);
+        [LogitechLiftButtons deviceDidAttach:newDevice];
 
         ///  Notify other objects
         //[Scroll decide];
@@ -348,6 +350,7 @@ static void handleDeviceRemoval(void *context, IOReturn result, void *sender, IO
         
         /// Remove
         [_attachedDevices removeObject:attachedDevice];
+        [LogitechLiftButtons deviceDidDetach:attachedDevice];
         
         /// Reset cache
         

@@ -30,7 +30,7 @@ import Cocoa
     
     /// Handling input
     
-    @objc static func handleInput(device: Device, button: NSNumber, downNotUp mouseDown: Bool, event: CGEvent) -> MFEventPassThroughEvaluation {
+    @objc static func handleInput(device: Device, button: NSNumber, downNotUp mouseDown: Bool, event: CGEvent?) -> MFEventPassThroughEvaluation {
         assertRunLoop(IOThread.runLoop())
 
         let passThroughEvaluation = kMFEventPassThroughRefusal
@@ -48,7 +48,11 @@ import Cocoa
         if mouseDown && !clickCycleIsActive {
             
             /// Update active device
-            HelperState.shared.updateActiveDevice(event: event)
+            if let event {
+                HelperState.shared.updateActiveDevice(event: event)
+            } else {
+                HelperState.shared.updateActiveDevice(device: device)
+            }
             
             /// Update modifications
             let remaps = Remap.remaps /// Why aren't we reusing the remaps from above?
@@ -172,6 +176,11 @@ import Cocoa
         })
         
         return passThroughEvaluation
+    }
+
+    @objc static func cancelInput(device: Device, button: NSNumber) {
+        assertRunLoop(IOThread.runLoop())
+        clickCycle.cancelPress(device: device, button: button)
     }
     
     

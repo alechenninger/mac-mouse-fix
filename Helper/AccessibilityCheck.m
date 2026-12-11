@@ -26,7 +26,6 @@
 
 #import "SharedUtility.h"
 
-#import "UNIXSignals.h"
 
 #import "Threads.h"
 
@@ -101,8 +100,6 @@
     //    CFMachPortRef testTap = [ModificationUtility createEventTapWithLocation:kCGSessionEventTap mask:CGEventMaskBit(kCGEventMouseMoved) | CGEventMaskBit(kCGEventLeftMouseDragged) | CGEventMaskBit(kCGEventScrollWheel) | CGEventMaskBit(kCGEventLeftMouseDown) /* | CGEventMaskBit()*/ option:kCGEventTapOptionDefault placement:kCGTailAppendEventTap callback: testCallback];
     //    CGEventTapEnable(testTap, true);
     
-    
-    [UNIXSignals load_Manual];
     
     /// Set up CocoaLumberjack
     //[Logging setUpDDLog];

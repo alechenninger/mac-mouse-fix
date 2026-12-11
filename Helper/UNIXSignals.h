@@ -13,7 +13,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface UNIXSignals : NSObject
 
-+ (void)load_Manual;
++ (void)handleTerminationWithDeviceCleanup;
 
 @end
 

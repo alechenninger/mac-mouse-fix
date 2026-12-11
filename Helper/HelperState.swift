@@ -101,6 +101,10 @@ import CoreGraphics
     }
     @objc private func updateActiveDevice(IOHIDDevice: IOHIDDevice) {
         guard let device = DeviceManager.attachedDevice(with: IOHIDDevice) else { return }
+        updateActiveDevice(device: device)
+    }
+
+    func updateActiveDevice(device: Device) {
         activeDevice = device
     }
 }

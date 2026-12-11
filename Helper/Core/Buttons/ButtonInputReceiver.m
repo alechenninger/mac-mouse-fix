@@ -8,6 +8,7 @@
 //
 
 #import "ButtonInputReceiver.h"
+#import "LogitechLiftButtons.h"
 #import "DeviceManager.h"
 #import <IOKit/hid/IOHIDManager.h>
 #import "ButtonTriggerGenerator.h"
@@ -32,6 +33,7 @@
 + (void) listenToButtons: (MFEventType)buttons {
     assertRunLoop(IOThread.runLoop);
     [MFEventTap setEvents: buttons forListener: kListenerID];
+    [LogitechLiftButtons listenToButtons:buttons];
 }
 
 + (NSString *) listenedToEventsDescription {
