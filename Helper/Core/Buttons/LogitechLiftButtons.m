@@ -1,4 +1,5 @@
 #import "LogitechLiftButtons.h"
+#import "LiftActivation.h"
 #import "Device.h"
 #import "Threads.h"
 #import "UNIXSignals.h"
@@ -36,6 +37,7 @@ static NSMapTable<Device *, LiftConnection *> *connections;
 
 @implementation LiftConnection {
     Device *_device;
+    LiftActivation *_activation;
     io_service_t _service;
     IOHIDDeviceRef _transport;
     CFStringRef _scheduledMode;
@@ -44,12 +46,13 @@ static NSMapTable<Device *, LiftConnection *> *connections;
     uint8_t _feature, _ownedButtons, _reportedButtons, _pressedButtons, _forwardedButtons;
     uint8_t _requestedFeature, _requestedFunction, _reply[hidppReportLength];
     BOOL _receivedReply, _waitingForReply, _configuring, _capturing;
-    BOOL _sawNativeThumbPress;
+    BOOL _sawNativeThumbPress, _requestFailed;
 }
 
 - (instancetype)initWithDevice:(Device *)device {
     if (!(self = [super init])) return nil;
     _device = device;
+    _activation = [LiftActivation new];
     IOHIDDeviceRef hid = device.iohidDevice;
     if (!hid) return nil;
     _service = IOHIDDeviceGetService(hid);
@@ -138,7 +141,9 @@ static void receiveReport(void *context, IOReturn result, void *sender, IOHIDRep
         }
     }
     _waitingForReply = NO;
-    return _receivedReply && _reply[2] != 0xff;
+    BOOL success = _receivedReply && _reply[2] != 0xff;
+    if (!success) _requestFailed = YES;
+    return success;
 }
 
 - (void)receiveReport:(const uint8_t *)report length:(CFIndex)length {
@@ -243,10 +248,29 @@ static void receiveReport(void *context, IOReturn result, void *sender, IOHIDRep
 }
 
 - (void)updateReporting:(BOOL)enabled {
-    if (_capturing && enabled) return;
+    if (!enabled) {
+        [_activation cancel];
+        [self configureReporting:NO];
+        return;
+    }
+    if (_capturing) return;
+
+    __weak LiftConnection *owner = self;
+    [_activation start:^LiftActivationResult{
+        LiftConnection *connection = owner;
+        // Detach removes the connection before its deferred cleanup runs.
+        if (!connection || shuttingDown || !listenedButtons ||
+            [connections objectForKey:connection->_device] != connection) return LiftActivationUnavailable;
+        return [connection configureReporting:YES];
+    }];
+}
+
+- (LiftActivationResult)configureReporting:(BOOL)enabled {
+    _requestFailed = NO;
     if (!_transport) {
         _ownedButtons = [NSUserDefaults.standardUserDefaults integerForKey:_ownershipKey] & allThumbButtons;
-        if ((!enabled && !_ownedButtons) || ![self openTransport]) return;
+        if (!enabled && !_ownedButtons) return LiftActivationReady;
+        if (![self openTransport]) return LiftActivationRetry;
     }
 
     _configuring = YES;
@@ -254,6 +278,9 @@ static void receiveReport(void *context, IOReturn result, void *sender, IOHIDRep
     BOOL ready = _feature || [self discoverControls];
     // On startup, restore any interrupted transfer even if the current remaps are disabled.
     _capturing = enabled && ready && [self captureButtons];
+    // A valid reply indicating another owner or an unsupported control is final.
+    // Decide before cleanup so a failed restore cannot turn a refusal into a retry.
+    BOOL retry = _requestFailed;
     if (!_capturing) {
         if (enabled) DDLogWarn("Could not activate HID++ thumb buttons on the Bluetooth Lift");
         if (ready) [self restoreButtons];
@@ -267,6 +294,8 @@ static void receiveReport(void *context, IOReturn result, void *sender, IOHIDRep
         [self scheduleReportsInMode:kCFRunLoopDefaultMode];
         [self deliverReportedButtons];
     }
+    if (!enabled || _capturing) return LiftActivationReady;
+    return retry ? LiftActivationRetry : LiftActivationUnavailable;
 }
 
 static void postButton(NSUInteger button, BOOL down) {
@@ -317,6 +346,7 @@ static void postButton(NSUInteger button, BOOL down) {
 }
 
 - (void)disconnect {
+    [_activation cancel];
     [self cancelPressedButtons];
     [self closeTransport];
 }
