@@ -215,6 +215,7 @@ typedef NSString*                                                       MFString
 // (Used as oneshot action dict variants (for actions of type `kMFActionDictTypeSymbolicHotkey`))
 
 typedef enum {
+    kMFSHNone = 0,
     kMFSHMissionControl = 32,
     kMFSHAppExpose = 33,
     kMFSHShowDesktop = 36,

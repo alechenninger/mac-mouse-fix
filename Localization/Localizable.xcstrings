@@ -5177,7 +5177,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move your mouse:\n - Up to show Mission Control\n - Down to show Application Windows\n - Left or Right to move between Spaces\n \nWorks like swiping with 3 fingers on an Apple Trackpad"
+            "value" : "Move your mouse:\n - Up to show Mission Control\n - Down to show Application Windows\n - Left or Right to move between Spaces\n \nWorks like swiping with 3 fingers on an Apple Trackpad.\n\nIf dragging down doesn’t work, try “Use Keyboard Shortcuts for Vertical Drags” in Buttons → Options."
           }
         },
         "es" : {

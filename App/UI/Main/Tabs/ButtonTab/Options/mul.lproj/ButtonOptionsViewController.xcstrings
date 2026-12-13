@@ -324,6 +324,30 @@
           }
         }
       }
+    },
+    "Ww9-UH-sdP.title" : {
+      "comment" : "Class = \"NSButtonCell\"; title = \"Use Keyboard Shortcuts for Vertical Drags\"; ObjectID = \"Ww9-UH-sdP\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Use Keyboard Shortcuts for Vertical Drags"
+          }
+        }
+      }
+    },
+    "t52-z3-Ujf.title" : {
+      "comment" : "Class = \"NSTextFieldCell\"; title = \"With “Spaces & Mission Control”, drag up for Mission Control or down for Application Windows.\"; ObjectID = \"t52-z3-Ujf\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "With “Spaces & Mission Control”, drag up for Mission Control or down for Application Windows."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

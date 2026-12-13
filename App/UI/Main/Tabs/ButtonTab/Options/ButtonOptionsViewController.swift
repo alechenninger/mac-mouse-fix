@@ -18,11 +18,13 @@ class ButtonOptionsViewController: NSViewController {
     static var instance: ButtonOptionsViewController? = nil
     
     var lockPointer = ConfigValue<Bool>(configPath: "General.lockPointerDuringDrag")
+    private let windowShortcuts = ConfigValue<Bool>(configPath: "General.useWindowShortcutsForDrag")
     
     /// IB outlets & actions
     
     @IBOutlet weak var doneButton: NSButton!
     @IBOutlet weak var lockPointerButton: NSButton!
+    @IBOutlet private weak var windowShortcutsButton: NSButton!
         
     @IBAction func done(_ sender: Any) {
         ButtonOptionsViewController.remove()
@@ -35,6 +37,9 @@ class ButtonOptionsViewController: NSViewController {
         
         lockPointerButton.reactive.boolValue <~ lockPointer
         lockPointer <~ lockPointerButton.reactive.boolValues
+
+        windowShortcutsButton.reactive.boolValue <~ windowShortcuts
+        windowShortcuts <~ windowShortcutsButton.reactive.boolValues
         
         /// Adjust views for Tahoe
         if #available(macOS 26.0, *) {

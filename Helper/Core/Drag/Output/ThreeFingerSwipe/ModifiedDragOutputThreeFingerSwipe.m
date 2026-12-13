@@ -8,6 +8,8 @@
 //
 
 #import "ModifiedDragOutputThreeFingerSwipe.h"
+#import "WindowDrag.h"
+#import "SymbolicHotKeys.h"
 #import "CGSSpace.h"
 #import "TouchSimulator.h"
 @import Cocoa;
@@ -20,6 +22,7 @@
 /// Vars
 
 static ModifiedDragState *_drag;
+static MFSymbolicHotkey _windowShortcut;
 
 static int16_t _nOfSpaces = 1;
 static NSSize _screenSize = {};
@@ -31,6 +34,20 @@ static NSSize _screenSize = {};
 }
 
 + (void)handleBecameInUse {
+
+    /// Freeze pointer
+    if (GeneralConfig.freezePointerDuringModifiedDrag) {
+        WarpDeltaCompensator_ReportFreeze(&_drag->warpDeltaCompensator, _drag->usageOrigin);
+        [PointerFreeze freezePointerAtPosition:_drag->usageOrigin];
+    }
+
+    /// Commit to one output for the entire drag, even if the mouse reverses direction.
+    _windowShortcut = MFWindowDragShortcut(GeneralConfig.useWindowShortcutsForDrag,
+                                           _drag->usageAxis, _drag->originOffset.y);
+    if (_windowShortcut != kMFSHNone) {
+        [SymbolicHotKeys post:(CGSSymbolicHotKey)_windowShortcut];
+        return;
+    }
 
     NSScreen *screen = [NSScreen mainScreen];
 
@@ -56,16 +73,11 @@ static NSSize _screenSize = {};
         /// Count the spaces for `_screen`
         _nOfSpaces = [[entry objectForKey: @"Spaces"] count];
     }
-
-    /// Freeze pointer
-    if (GeneralConfig.freezePointerDuringModifiedDrag) {
-        WarpDeltaCompensator_ReportFreeze(&_drag->warpDeltaCompensator, _drag->usageOrigin);
-        [PointerFreeze freezePointerAtPosition:_drag->usageOrigin];
-    }
 }
 
 + (void)handleMouseInputWhileInUseWithDeltaX:(double)deltaX deltaY:(double)deltaY {
-    
+    if (_windowShortcut != kMFSHNone) return;
+
     /**
      Horizontal dockSwipe scaling
      This makes horizontal dockSwipes (switch between spaces) follow the pointer exactly
@@ -95,18 +107,14 @@ static NSSize _screenSize = {};
     }
 }
 
-+ (void) handleDeactivationWhileInUseWithCancel:(BOOL)cancel {
++ (void)handleDeactivationWhileInUseWithCancel:(BOOL)cancel {
 
-    MFDockSwipeType type;
-    IOHIDEventPhaseBits phase;
-    
-    if      (_drag->usageAxis == kMFAxisHorizontal) type = kMFDockSwipeTypeHorizontal;
-    else if (_drag->usageAxis == kMFAxisVertical)   type = kMFDockSwipeTypeVertical;
-    else                                            assert(false);
-    
-    phase = cancel ? kIOHIDEventPhaseCancelled : kIOHIDEventPhaseEnded;
-    
-    [TouchSimulator postDockSwipeEventWithDelta:0.0 type:type phase:phase invertedFromDevice:_drag->naturalDirection];
+    if (_windowShortcut == kMFSHNone) {
+        assert(_drag->usageAxis == kMFAxisHorizontal || _drag->usageAxis == kMFAxisVertical);
+        MFDockSwipeType type = _drag->usageAxis == kMFAxisHorizontal ? kMFDockSwipeTypeHorizontal : kMFDockSwipeTypeVertical;
+        IOHIDEventPhaseBits phase = cancel ? kIOHIDEventPhaseCancelled : kIOHIDEventPhaseEnded;
+        [TouchSimulator postDockSwipeEventWithDelta:0.0 type:type phase:phase invertedFromDevice:_drag->naturalDirection];
+    }
     
     /// Unfreeze pointer
     if (GeneralConfig.freezePointerDuringModifiedDrag) {

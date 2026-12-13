@@ -51,6 +51,8 @@
 		<true/>
 		<key>lockPointerDuringDrag</key>
 		<false/>
+		<key>useWindowShortcutsForDrag</key>
+		<false/>
 	</dict>
 	<key>Pointer</key>
 	<dict>

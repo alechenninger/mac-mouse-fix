@@ -40,6 +40,12 @@ import Cocoa
         assertRunLoop(configRunLoop());
         return config("General.lockPointerDuringDrag") as! Bool
     }
+
+    @objc static var useWindowShortcutsForDrag: Bool {
+        assertRunLoop(configRunLoop())
+        return config("General.useWindowShortcutsForDrag") as? Bool ?? false
+    }
+
     @objc static var doubleClickThreshold: Double {
         assertRunLoop(configRunLoop());
         return 0.01;

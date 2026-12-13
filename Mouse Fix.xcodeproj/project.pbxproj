@@ -1067,6 +1067,7 @@
 		4FEC9666278BBDC600548604 /* NSColor+Additions.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NSColor+Additions.h"; sourceTree = "<group>"; };
 		4FEC9667278BBDC600548604 /* NSColor+Additions.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "NSColor+Additions.m"; sourceTree = "<group>"; };
 		4FF0254C27AFF90800923107 /* ModifiedDragOutputThreeFingerSwipe.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ModifiedDragOutputThreeFingerSwipe.h; sourceTree = "<group>"; };
+		FD81A3569E364D82BDF01520 /* WindowDrag.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WindowDrag.h; sourceTree = "<group>"; };
 		4FF0254D27AFF90800923107 /* ModifiedDragOutputThreeFingerSwipe.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ModifiedDragOutputThreeFingerSwipe.m; sourceTree = "<group>"; };
 		4FF0254F27B0033000923107 /* ModifiedDragOutputTwoFingerSwipe.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ModifiedDragOutputTwoFingerSwipe.h; sourceTree = "<group>"; };
 		4FF0255027B0033000923107 /* ModifiedDragOutputTwoFingerSwipe.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ModifiedDragOutputTwoFingerSwipe.m; sourceTree = "<group>"; };
@@ -2402,6 +2403,7 @@
 			children = (
 				4FF0254C27AFF90800923107 /* ModifiedDragOutputThreeFingerSwipe.h */,
 				4FF0254D27AFF90800923107 /* ModifiedDragOutputThreeFingerSwipe.m */,
+				FD81A3569E364D82BDF01520 /* WindowDrag.h */,
 			);
 			path = ThreeFingerSwipe;
 			sourceTree = "<group>";

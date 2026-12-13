@@ -238,10 +238,11 @@ On the [website](https://macmousefix.com/) you can find a collection of nice thi
 -->
 - **Can I open App Exposé through a Click and Drag Gesture?** <!-- Note: We're using App Exposé here and Application Windows in MMF. Not sure that's great. I felt this was clearer though. -->
 
-  Yes! Just choose the 'Spaces & Mission Control' Action and then Click and Drag *down*.
+  Assign **Spaces & Mission Control** to a button’s **Click and Drag** action. Hold the button and drag *down* for Application Windows (App Exposé), *up* for Mission Control, or *left or right* to switch Spaces.
   
-  If this doesn't work, it's likely because the 'App Exposé' trackpad gesture is disabled on your Mac.<br>
-  You can enable the gesture under System Settings or by running the following command in the terminal:
+  If you don’t have a trackpad or the App Exposé gesture is disabled, turn on **Buttons → Options → Use Keyboard Shortcuts for Vertical Drags**. This uses your macOS shortcuts once per drag and leaves sideways drags unchanged.
+
+  If you prefer the continuous trackpad gesture, you can enable App Exposé in System Settings or with this Terminal command.
   
   ```
   defaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock
