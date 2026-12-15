@@ -43,6 +43,7 @@ typedef enum {
 + (void)load_Manual;
 
 + (void) listenToButtons: (MFEventType)buttons;
++ (void)setRadialTrackingEnabled:(BOOL)enabled;
 + (NSString *) listenedToEventsDescription;
 
 //+ (void)insertFakeEventWithButton:(MFMouseButtonNumber)button mouseDown:(BOOL)mouseDown;

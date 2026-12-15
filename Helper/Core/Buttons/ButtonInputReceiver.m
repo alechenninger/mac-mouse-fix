@@ -9,6 +9,7 @@
 
 #import "ButtonInputReceiver.h"
 #import "LogitechLiftButtons.h"
+#import "ModifiedDrag.h"
 #import "DeviceManager.h"
 #import <IOKit/hid/IOHIDManager.h>
 #import "ButtonTriggerGenerator.h"
@@ -22,18 +23,47 @@
 @implementation ButtonInputReceiver
 
 #define kListenerID @"ButtonInputReceiver"
+#define kRadialListenerID @"RadialMenu"
 
 + (void)load_Manual {
     /// Create tap
     ///     Probably doesn't do anything at this point [Oct 2026]
     [MFEventTap registerListener: kListenerID forEvents: 0 callback: eventTapCallback];
     [MFEventTap enable: true forListener: kListenerID]; /// Always keep enabled. SwitchMaster effectively enables/disables this tap by setting different `MFEventTypes` [Oct 2026]
+    [NSNotificationCenter.defaultCenter addObserverForName:kMFPointerInputInterrupted object:nil queue:nil
+                                               usingBlock:^(NSNotification *note) {
+        [Buttons cancelRadialMenu];
+    }];
 }
 
 + (void) listenToButtons: (MFEventType)buttons {
     assertRunLoop(IOThread.runLoop);
     [MFEventTap setEvents: buttons forListener: kListenerID];
+    [Buttons radialButtonsChanged:buttons];
     [LogitechLiftButtons listenToButtons:buttons];
+}
+
++ (void)setRadialTrackingEnabled:(BOOL)enabled {
+    // Register after the regular drag listeners, which expect a non-null CGEvent.
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        [MFEventTap registerListener:kRadialListenerID forEvents:kMFEventType_Sensor callback:radialMovement];
+    });
+    [MFEventTap enable:enabled forListener:kRadialListenerID];
+}
+
+static void radialMovement(MFEventType type, CGEventRef *eventPtr) {
+    CGEventRef event = *eventPtr;
+    if (!event || [ModifiedDrag isTracking]) return;
+    if (CGEventGetType(event) == kCGEventLeftMouseDragged || CGEventGetType(event) == kCGEventRightMouseDragged) {
+        [Buttons cancelRadialMenu];
+        return;
+    }
+    // Use physical deltas so every direction works even at the edge of a display.
+    // Consuming the move keeps the pointer over the original target.
+    if ([Buttons moveRadialMenu:event]) {
+        *eventPtr = NULL;
+    }
 }
 
 + (NSString *) listenedToEventsDescription {

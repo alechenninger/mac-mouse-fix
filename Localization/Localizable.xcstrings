@@ -7951,6 +7951,27 @@
         }
       }
     },
+    "effect.radial-menu" : {
+      "comment" : "Open the radial menu editor for this Hold mapping",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radial Menu…"
+          }
+        }
+      }
+    },
+    "effect.radial-menu.hint" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold, move toward an action, then release. Return to the center to cancel."
+          }
+        }
+      }
+    },
     "effect.record-shortcut" : {
       "comment" : "",
       "localizations" : {
@@ -11979,6 +12000,260 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "*慢慢*滾動滾輪來精確捲動，甚至無需鍵盤變更鍵"
+          }
+        }
+      }
+    },
+    "radial-menu.click-to-edit" : {
+      "comment" : "Radial menu editor",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Click to edit"
+          }
+        }
+      }
+    },
+    "radial-menu.done" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "radial-menu.move-to-preview" : {
+      "comment" : "Radial menu editor",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move to preview"
+          }
+        }
+      }
+    },
+    "radial-menu.move-to-select" : {
+      "comment" : "Radial menu, no selection",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move to select"
+          }
+        }
+      }
+    },
+    "radial-menu.name-shortcut" : {
+      "comment" : "Give a recorded shortcut a display name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name Shortcut…"
+          }
+        }
+      }
+    },
+    "radial-menu.preset.center-window" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Center Window"
+          }
+        }
+      }
+    },
+    "radial-menu.preset.close-tab" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close Tab"
+          }
+        }
+      }
+    },
+    "radial-menu.preset.close-window" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close Window"
+          }
+        }
+      }
+    },
+    "radial-menu.preset.fill-window" : {
+      "comment" : "Expand the window to fill the desktop",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill Window"
+          }
+        }
+      }
+    },
+    "radial-menu.preset.full-screen" : {
+      "comment" : "Toggle full screen",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full Screen"
+          }
+        }
+      }
+    },
+    "radial-menu.preset.minimize" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimize"
+          }
+        }
+      }
+    },
+    "radial-menu.preset.new-tab" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Tab"
+          }
+        }
+      }
+    },
+    "radial-menu.preset.next-tab" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next Tab"
+          }
+        }
+      }
+    },
+    "radial-menu.preset.no-action" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Action"
+          }
+        }
+      }
+    },
+    "radial-menu.preset.previous-size" : {
+      "comment" : "Return the window to its previous size",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous Size"
+          }
+        }
+      }
+    },
+    "radial-menu.preset.previous-tab" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous Tab"
+          }
+        }
+      }
+    },
+    "radial-menu.preset.reopen-tab" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reopen Tab"
+          }
+        }
+      }
+    },
+    "radial-menu.preset.tile-left" : {
+      "comment" : "Move the window to the left half",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tile Left"
+          }
+        }
+      }
+    },
+    "radial-menu.preset.tile-right" : {
+      "comment" : "Move the window to the right half",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tile Right"
+          }
+        }
+      }
+    },
+    "radial-menu.release-to-cancel" : {
+      "comment" : "Radial menu, pointer in center",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Release to cancel"
+          }
+        }
+      }
+    },
+    "radial-menu.restore" : {
+      "comment" : "Reset this radial menu",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore Defaults"
+          }
+        }
+      }
+    },
+    "radial-menu.shortcut" : {
+      "comment" : "Unnamed radial menu shortcut",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shortcut"
+          }
+        }
+      }
+    },
+    "radial-menu.shortcut-name" : {
+      "comment" : "Name shown in the center of the wheel",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shortcut Name"
+          }
+        }
+      }
+    },
+    "radial-menu.title" : {
+      "comment" : "Editor title",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radial Menu"
           }
         }
       }

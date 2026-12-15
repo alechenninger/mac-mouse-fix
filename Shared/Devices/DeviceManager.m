@@ -350,6 +350,7 @@ static void handleDeviceRemoval(void *context, IOReturn result, void *sender, IO
         
         /// Remove
         [_attachedDevices removeObject:attachedDevice];
+        allowNestedReadOrWrite() [Buttons radialDeviceDidDetach:attachedDevice];
         [LogitechLiftButtons deviceDidDetach:attachedDevice];
         
         /// Reset cache

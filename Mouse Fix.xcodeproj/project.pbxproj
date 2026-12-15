@@ -427,6 +427,18 @@
 		4FFAEBEA2E74367300832CE2 /* AddField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FFAEBE92E74367300832CE2 /* AddField.swift */; };
 		4FFBC5A8266977CA001D389B /* DoubleExponentialSmoother.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FFBC5A7266977CA001D389B /* DoubleExponentialSmoother.swift */; };
 		4FFE2895291B35AA0058ABE0 /* (null) in Sources */ = {isa = PBXBuildFile; };
+		55F2501EDA0145CDB2BEA067 /* RadialMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9D0962849974B1D8803BC56 /* RadialMenu.swift */; };
+		6D1AC40BB9A64E7B827ACDEE /* RadialMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9D0962849974B1D8803BC56 /* RadialMenu.swift */; };
+		437D8EB65A084328904E2565 /* RadialGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 839297FFD4BF4F12ADA2A253 /* RadialGesture.swift */; };
+		92FA2BE11E0F462EA9A39D98 /* RadialGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 839297FFD4BF4F12ADA2A253 /* RadialGesture.swift */; };
+		75F3A340FED140AEAA8A3AB1 /* RadialWheelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 820CE3351C2247BDB23409B4 /* RadialWheelView.swift */; };
+		84B578BDA3FD422D85E7DFA6 /* RadialWheelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 820CE3351C2247BDB23409B4 /* RadialWheelView.swift */; };
+		AEB7175E57844C2585AE8B8B /* RadialPress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BC1FE93E550414C935A0A67 /* RadialPress.swift */; };
+		66138AB9C5AA4E209EAB8A40 /* RadialMenuController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F39EF0B43580483E90D99E19 /* RadialMenuController.swift */; };
+		F028837D773A4A7BB8F58B44 /* RadialMenuOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E6FAD76368B417191F4131D /* RadialMenuOverlay.swift */; };
+		62A8F57D0CC74222B5B1EAD9 /* RadialMenuEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27640F1E3E5741689B493966 /* RadialMenuEditor.swift */; };
+		B57F0B870F2442AAA210F788 /* RadialMenuConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B77064126054250A8ECA95F /* RadialMenuConfig.swift */; };
+		76B716386CF24BB68CF9C03A /* RadialMenuConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B77064126054250A8ECA95F /* RadialMenuConfig.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -1227,6 +1239,14 @@
 		4FFBC5A7266977CA001D389B /* DoubleExponentialSmoother.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoubleExponentialSmoother.swift; sourceTree = "<group>"; };
 		4FFF9F37307B8FE300211519 /* mk_timer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mk_timer.h; sourceTree = "<group>"; };
 		4FFF9F38307B904900211519 /* mk_timer_notes.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = mk_timer_notes.md; sourceTree = "<group>"; };
+		D9D0962849974B1D8803BC56 /* RadialMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadialMenu.swift; sourceTree = "<group>"; };
+		839297FFD4BF4F12ADA2A253 /* RadialGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadialGesture.swift; sourceTree = "<group>"; };
+		820CE3351C2247BDB23409B4 /* RadialWheelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadialWheelView.swift; sourceTree = "<group>"; };
+		9BC1FE93E550414C935A0A67 /* RadialPress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadialPress.swift; sourceTree = "<group>"; };
+		F39EF0B43580483E90D99E19 /* RadialMenuController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadialMenuController.swift; sourceTree = "<group>"; };
+		2E6FAD76368B417191F4131D /* RadialMenuOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadialMenuOverlay.swift; sourceTree = "<group>"; };
+		27640F1E3E5741689B493966 /* RadialMenuEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadialMenuEditor.swift; sourceTree = "<group>"; };
+		1B77064126054250A8ECA95F /* RadialMenuConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadialMenuConfig.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -2013,6 +2033,7 @@
 			children = (
 				4FCA07D425F3129B00BFE209 /* RemapTableController.h */,
 				4FCA07D525F3129B00BFE209 /* RemapTableController.m */,
+				27640F1E3E5741689B493966 /* RadialMenuEditor.swift */,
 				4F79C2E8260976950067B381 /* RemapTableTranslator.h */,
 				4F79C2E9260976950067B381 /* RemapTableTranslator.m */,
 				4F92A706260F4BF000529D1F /* RemapTableView.h */,
@@ -2475,6 +2496,17 @@
 			path = Output;
 			sourceTree = "<group>";
 		};
+		D71FE3DA4B36487B99DC97BD /* RadialMenu */ = {
+			isa = PBXGroup;
+			children = (
+				D9D0962849974B1D8803BC56 /* RadialMenu.swift */,
+				1B77064126054250A8ECA95F /* RadialMenuConfig.swift */,
+				839297FFD4BF4F12ADA2A253 /* RadialGesture.swift */,
+				820CE3351C2247BDB23409B4 /* RadialWheelView.swift */,
+			);
+			path = RadialMenu;
+			sourceTree = "<group>";
+		};
 		4FF6652B25F2C7B000689B77 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
@@ -2492,6 +2524,7 @@
 				4F7F47C828A5A01C00290BBD /* Config */,
 				4F3A40C8266C448500436821 /* Animation */,
 				4FF9305C28805FC40007CCA7 /* Math */,
+				D71FE3DA4B36487B99DC97BD /* RadialMenu */,
 				4F09284128B8C71000BDC2FF /* UI */,
 				4F9C14B527BAF202008A1479 /* IOKit */,
 				4FBC82942DAE93AD00354981 /* MFObserver */,
@@ -2712,6 +2745,9 @@
 				9A47DE4604DF400E88EB9983 /* LogitechLiftButtons.m */,
 				FE278A4604DF400E88EB9983 /* LiftActivation.m */,
 				4FF8C8A22895AACB007EC31F /* Buttons.swift */,
+				9BC1FE93E550414C935A0A67 /* RadialPress.swift */,
+				F39EF0B43580483E90D99E19 /* RadialMenuController.swift */,
+				2E6FAD76368B417191F4131D /* RadialMenuOverlay.swift */,
 				4FF8C89928955490007EC31F /* ClickCycle.swift */,
 				4FE479DF2933C87A00B75E9B /* ButtonModifiers.h */,
 				4FE479E02933C87A00B75E9B /* ButtonModifiers.m */,
@@ -3669,6 +3705,11 @@
 				4FDE75A928B269AE00662314 /* Randomizer.swift in Sources */,
 				4F909D2D28A0C3D2009349A2 /* CoolNSTextField.swift in Sources */,
 				4FA2AF833083F38C00925D0C /* SecureStorage.m in Sources */,
+				55F2501EDA0145CDB2BEA067 /* RadialMenu.swift in Sources */,
+				437D8EB65A084328904E2565 /* RadialGesture.swift in Sources */,
+				75F3A340FED140AEAA8A3AB1 /* RadialWheelView.swift in Sources */,
+				62A8F57D0CC74222B5B1EAD9 /* RadialMenuEditor.swift in Sources */,
+				B57F0B870F2442AAA210F788 /* RadialMenuConfig.swift in Sources */,
 				4F79C2EA260976950067B381 /* RemapTableTranslator.m in Sources */,
 				4F909D2128A0C3D2009349A2 /* GeneralTabController.swift in Sources */,
 				4F2F0B2B28E6258B00246D59 /* MessagePortUtility.swift in Sources */,
@@ -3856,6 +3897,13 @@
 				4FAA5602293A41AF00BA782C /* BezierCappedAccelerationCurve.swift in Sources */,
 				4F1B41A62D4BACBA00026C94 /* NSData+Additions.m in Sources */,
 				4F9C9B6B268A2D6F0083DED0 /* CircularBuffer.m in Sources */,
+				6D1AC40BB9A64E7B827ACDEE /* RadialMenu.swift in Sources */,
+				92FA2BE11E0F462EA9A39D98 /* RadialGesture.swift in Sources */,
+				84B578BDA3FD422D85E7DFA6 /* RadialWheelView.swift in Sources */,
+				AEB7175E57844C2585AE8B8B /* RadialPress.swift in Sources */,
+				66138AB9C5AA4E209EAB8A40 /* RadialMenuController.swift in Sources */,
+				F028837D773A4A7BB8F58B44 /* RadialMenuOverlay.swift in Sources */,
+				76B716386CF24BB68CF9C03A /* RadialMenuConfig.swift in Sources */,
 				4FF8C8A32895AACB007EC31F /* Buttons.swift in Sources */,
 				4FB8B2982CCEBADA00A5A580 /* GetLicenseState.swift in Sources */,
 				4FF504B7308E35B60080000B /* WarpDeltaCompensator.m in Sources */,

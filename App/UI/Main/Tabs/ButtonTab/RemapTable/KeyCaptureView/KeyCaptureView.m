@@ -30,6 +30,7 @@
     CancelHandler _cancelHandler;
     
     id _localEventMonitor;
+    id _resignKeyObserver;
     
     NSDictionary *_attributesFromIB;
 }
@@ -55,7 +56,7 @@
     _cancelHandler = cancelHandler;
     
     mfrun(CFRunLoopGetMain(), ^{
-        [MainAppState.shared.window makeFirstResponder:self];
+        [self.window makeFirstResponder:self];
     });
     // ^ This view is being drawn by the tableView. Using mfrun makes it execute after the tableView is done drawing preventing a crash
     
@@ -86,6 +87,13 @@
 #pragma mark keyCaptureModeFeedback
 
 + (void)handleKeyCaptureModeFeedbackWithPayload:(NSDictionary *)payload isSystemDefinedEvent:(BOOL)isSystem {
+
+    // The radial editor records shortcuts in its sheet, outside the remap table.
+    NSResponder *responder = NSApp.keyWindow.firstResponder;
+    if ([responder isKindOfClass:KeyCaptureView.class]) {
+        [(KeyCaptureView *)responder handleKeyCaptureModeFeedbackWithPayload:payload isSystemDefinedEvent:isSystem];
+        return;
+    }
     
     /// Find keyCaptureField instance in remapsTable
     
@@ -125,9 +133,9 @@
         flags = ((NSNumber *)payload[@"flags"]).unsignedLongValue;
     }
     
-    [MainAppState.shared.window makeFirstResponder:nil]; /// Important to call this before capture handler, otherwise `resignFirstResponder:` (our teardown function) isn't called
-    
-    _captureHandler(keyCode, type, flags); /// This should undraw the view
+    CaptureHandler handler = _captureHandler; // Resigning can remove the view from its sheet.
+    [self.window makeFirstResponder:nil]; /// Important to call this before capture handler, otherwise `resignFirstResponder:` (our teardown function) isn't called
+    handler(keyCode, type, flags); /// This should undraw the view
 }
 
 #pragma mark FirstResponderStatus handlers
@@ -143,12 +151,12 @@
         _isCapturing = YES;
         
         /// If the window goes to the background, resign key
-        [NSNotificationCenter.defaultCenter addObserverForName:NSWindowDidResignKeyNotification
-                                                        object:MainAppState.shared.window
+        _resignKeyObserver = [NSNotificationCenter.defaultCenter addObserverForName:NSWindowDidResignKeyNotification
+                                                        object:self.window
                                                          queue:nil
                                                     usingBlock:^(NSNotification * _Nonnull note)
         {
-                    [MainAppState.shared.window makeFirstResponder:nil];
+                    [note.object makeFirstResponder:nil];
         }];
         
         [MFMessagePort sendMessage:@"enableKeyCaptureMode" withPayload:@"" waitForReply:NO];
@@ -175,7 +183,7 @@
 //                assert(!self->_isCapturing); // _isCapturing should be set to NO by `handleKeyCaptureModeFeedbackWithPayload:` before this is executed.
             } else if (event.type == NSEventTypeLeftMouseDown) {
                 /// If the user clicks anything, resign key. -> To prevent weird states. E.g. where Mac Mouse Fix is disabled while the field is still up
-                [MainAppState.shared.window makeFirstResponder:nil];
+                [self.window makeFirstResponder:nil];
             }
             
             /// Set the `RECORDING_MODE` flag when you want to record video demos, so that cleanshot can properly highlight when a button or keyboard key is pressed. Edit: This doesn't seem to work here.
@@ -199,6 +207,8 @@
         [MFMessagePort sendMessage:@"disableKeyCaptureMode" withPayload:nil waitForReply:NO];
         [NSEvent removeMonitor:_localEventMonitor];
         _localEventMonitor = nil; /// Otherwise crashes on macOS 10.13 and 10.14. Didn't test other versions.
+        [NSNotificationCenter.defaultCenter removeObserver:_resignKeyObserver];
+        _resignKeyObserver = nil;
         _cancelHandler();
     }
     return superResigns;

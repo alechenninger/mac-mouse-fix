@@ -218,6 +218,16 @@ On the [website](https://macmousefix.com/) you can find a collection of nice thi
   When you click, Mac Mouse Fix might wait to see if you're going to double click.<br>
   To remove the delay for a button, delete any 'Double Click' actions for that button.
 
+- **How do I open a radial menu with the middle mouse button?**
+
+  In **Buttons**, move the pointer over **+** and hold down the scroll wheel (button 3). Choose **Radial Menu…** for **Hold**. If you already have a middle-button Hold row, use its action menu. Buttons 4 and 5 keep their mappings.
+
+  Click a slice to choose an action or select **Keyboard Shortcut…** to record your own. Click **Done** to save. Choose **Radial Menu…** again to edit the wheel.
+
+  Hold the middle button, move toward an action and release to run it. Move back to the center before releasing to cancel. Once you know a direction, you can flick and release without waiting for the wheel. If you’ve also assigned **Click and Drag** to the same button, wait for the wheel to appear before moving.
+
+  A quick tap still middle-clicks unless you assign a different **Click** action. Shortcuts act on the active app. In Chrome, the upper-left slice closes the current tab (⌘W). Use **Close Window** (⇧⌘W) to close the whole window. On Macs before macOS 15, Mission Control and switching Spaces replace the window tiling shortcuts.
+
 <!--
   <<< [Sep 2025] Commenting this out because we moved this info into CapturedButtonsMMF3.md - maybe we should link to it here? >>>
 

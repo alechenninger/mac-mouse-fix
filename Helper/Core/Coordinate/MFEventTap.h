@@ -100,6 +100,9 @@
 #pragma mark - MFEventTap
 
 #if IS_HELPER
+/// Posted synchronously on the input run loop when a press or release may have been lost.
+#define kMFPointerInputInterrupted @"MFPointerInputInterrupted"
+
 @interface MFEventTap : NSObject
 
     /// Threading: All `MFEventTap` methods are thread-safe. Callbacks are invoked on `eventTapRunLoop()` [Oct 2026]

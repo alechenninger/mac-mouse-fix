@@ -97,6 +97,7 @@ typedef struct {
 + (void)load_Manual;
 + (void)initializeDragWithDict:(MF_SWIFT_UNBRIDGED(NSDictionary *))effectDict NS_REFINED_FOR_SWIFT;
 + (void)deactivateWithCancel:(BOOL)cancel;
++ (BOOL)isTracking;
 
 + (MFModifiedInputActivationState) debug_activationState;
 

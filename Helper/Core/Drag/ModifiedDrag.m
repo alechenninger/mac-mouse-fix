@@ -140,6 +140,10 @@ static ModifiedDragState _drag = {
 //}
 
 /// Debug
++ (BOOL)isTracking {
+    return _drag.activationState != kMFModifiedInputActivationStateNone;
+}
+
 + (MFModifiedInputActivationState) debug_activationState {
     /// We wanted to expose `_drag` to other modules for debugging, but `_drag` can't be exposed to Swift. Maybe because it contains an ObjC pointer`id`. Right now this is fine though because we only need the activationState for debugging anyways.
     return _drag.activationState;

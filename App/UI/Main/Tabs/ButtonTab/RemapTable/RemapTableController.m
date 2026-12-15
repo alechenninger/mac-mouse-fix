@@ -90,6 +90,25 @@
 
 #pragma mark React to user input
 
+- (IBAction)editRadialMenu:(RemapTableMenuItem *)sender {
+    NSTableCellView *cell = sender.host;
+    NSWindow *window = self.tableView.window;
+    if (!cell || !window) return;
+    NSInteger row = [RemapTableUtility rowOfCell:cell inTableView:self.tableView];
+    if (row < 0 || (NSUInteger)row >= self.groupedDataModel.count) return;
+    NSInteger index = [RemapTableUtility baseDataModelIndexFromGroupedDataModelIndex:row withGroupedDataModel:self.groupedDataModel];
+    NSMutableDictionary *entry = self.dataModel[(NSUInteger)index];
+    [RadialMenuEditor presentForWindow:window effect:entry[kMFRemapsKeyEffect] completion:^(NSDictionary *effect) {
+        // Cancel restores the previous popup item. A config reload while the
+        // sheet was open must never write into a different mapping.
+        if (effect && [self.dataModel indexOfObjectIdenticalTo:entry] != NSNotFound) {
+            entry[kMFRemapsKeyEffect] = effect;
+            [self writeDataModelToConfig];
+        }
+        [self.tableView reloadData];
+    }];
+}
+
 - (IBAction)handleKeystrokeMenuItemSelected:(id)sender {
     
     /// Find table row for sender

@@ -15,6 +15,7 @@ import Cocoa
 
     static private var clickCycle = ClickCycle()
     static private var buttonModifiers = ButtonModifiers()
+    static private var radialMenu: RadialMenuController?
     @objc static var useButtonModifiers = false
     
     /// Vars that we only update once per clickCycle
@@ -37,6 +38,10 @@ import Cocoa
         
             /// Init
         if !isInitialized { coolInitialize() }
+
+        if let menu = radialMenu, let evaluation = handleRadialInput(menu, device: device, button: button, down: mouseDown) {
+            return evaluation
+        }
         
         /// Get remaps
         /// Accessing the dict like this is super slow. Casting to NSDictionary and using NSDictionary API to access it's values might fix that. See https://stackoverflow.com/questions/57555444/accessing-object-c-nsdictionary-values-in-swift-is-slow
@@ -44,7 +49,7 @@ import Cocoa
         
         /// Update stuff when clickCycle starts
         
-        let clickCycleIsActive = clickCycle.isActiveFor(device: device.uniqueID(), button: button)
+        let clickCycleIsActive = clickCycle.isActiveFor(device: device, button: button)
         if mouseDown && !clickCycleIsActive {
             
             /// Update active device
@@ -104,13 +109,27 @@ import Cocoa
             var effectOfGreaterLevelExists: ObjCBool = false
             
             RemapsAnalyzer.assessMappingLandscape(withButton: button as NSNumber, level: clickLevel as NSNumber, modificationsActingOnThisButton: modifications, remaps: remaps, thisClickDoBe: &clickActionOfThisLevelExists, thisDownDoBe: &effectForMouseDownStateOfThisLevelExists, greaterDoBe: &effectOfGreaterLevelExists)
+
+            let levels = modifications.object(forKey: button) as? NSDictionary
+            let mapping = levels?.object(forKey: clickLevel) as? NSDictionary
+            let binding = RadialBinding(mapping: mapping, button: button, level: clickLevel)
+            if triggerPhase == .press, let binding {
+                let menu = RadialMenuController(binding: binding, device: device, event: event)
+                radialMenu = menu
+                // If the button also has a drag, give it the usual head start.
+                // Otherwise a flick can be recognized from the very first delta.
+                if !ModifiedDrag.isTracking() {
+                    menu.trackMovement()
+                    clickCycle.setHoldDelay(RadialGesture.revealDelay)
+                }
+            }
             
             /// Create trigger -> action map based on mappingLandscape
             
             var map: [ClickCycleTriggerPhase: (String, MFActionPhase)] = Dictionary(minimumCapacity: 3)
             
             /// Map for click actions
-            if clickActionOfThisLevelExists.boolValue {
+            if clickActionOfThisLevelExists.boolValue || binding?.fallbackClick != nil {
                 if effectOfGreaterLevelExists.boolValue {
                     map[.levelExpired]          = ("click", kMFActionPhaseCombined)
                 } else if effectForMouseDownStateOfThisLevelExists.boolValue {
@@ -132,13 +151,8 @@ import Cocoa
             /// Get actionArray
             guard
                 let (duration, startOrEnd) = map[triggerPhase],
-                //let m1 = modifications[button] as? [AnyHashable: Any],
-                let m1 = modifications.object(forKey: button) as? NSDictionary,
-                //let m2 = m1[clickLevel as NSNumber] as? [AnyHashable: Any],
-                let m2 = m1.object(forKey: clickLevel) as? NSDictionary,
-                //let m3 = m2[duration],
-                let actionArray = m2.object(forKey: duration) as? NSArray /// Not nil -> a click/hold action does exist for this button + level + duration
-                //let actionArray = m3 as? [[AnyHashable: Any]]
+                let actionArray = mapping?.object(forKey: duration) as? NSArray
+                    ?? (duration == kMFButtonTriggerDurationClick ? binding?.fallbackClick : nil)
             else {
                 return /// Return if there's no action array to send
             }
@@ -153,7 +167,9 @@ import Cocoa
             TrialCounter.shared.handleUse()
             
             /// Execute actionArray
-            if startOrEnd == kMFActionPhaseCombined {
+            if triggerPhase == .hold, binding != nil {
+                radialMenu?.reveal()
+            } else if startOrEnd == kMFActionPhaseCombined {
                 Actions.executeActionArray(actionArray, phase: kMFActionPhaseCombined)
             } else if startOrEnd == kMFActionPhaseStart {
                 Actions.executeActionArray(actionArray, phase: kMFActionPhaseStart)
@@ -180,7 +196,73 @@ import Cocoa
 
     @objc static func cancelInput(device: Device, button: NSNumber) {
         assertRunLoop(IOThread.runLoop())
+        if let menu = radialMenu, menu.press.device === device, menu.press.binding.button == button {
+            menu.cancel()
+            radialMenu = nil
+        }
         clickCycle.cancelPress(device: device, button: button)
+    }
+
+    @objc static func cancelRadialMenu() {
+        guard let menu = radialMenu else { return }
+        menu.cancel()
+        radialMenu = nil
+        clickCycle.cancelPress(device: menu.press.device, button: menu.press.binding.button)
+    }
+
+    @objc static func radialDeviceDidDetach(_ device: Device) {
+        if radialMenu?.press.device === device { cancelRadialMenu() }
+    }
+
+    @objc static func radialButtonsChanged(_ buttons: MFEventType) {
+        guard let menu = radialMenu,
+              buttons & MFEventType_From_MFMouseButtonNumber(MFMouseButtonNumber(menu.press.binding.button.uint32Value)) == 0
+        else { return }
+        // Releasing the button modifier can call back into SwitchMaster. Wait
+        // until it has finished changing the set of captured buttons.
+        mfrun(IOThread.runLoop()) {
+            if radialMenu === menu { cancelRadialMenu() }
+        }
+    }
+
+    @objc static func moveRadialMenu(_ event: CGEvent) -> Bool {
+        radialMenu?.move(event) ?? false
+    }
+
+    /// Return nil to continue through ClickCycle, including unconditional release callbacks.
+    private static func handleRadialInput(_ menu: RadialMenuController, device: Device, button: NSNumber,
+                                          down: Bool) -> MFEventPassThroughEvaluation? {
+        if down {
+            // A chord supersedes the gesture. Keep button modifiers alive until
+            // their corresponding physical releases.
+            menu.cancel()
+            radialMenu = nil
+            clickCycle.kill()
+            return nil
+        }
+        guard button == menu.press.binding.button else { return nil }
+        guard let result = menu.release(device: device, button: button) else {
+            // Ignore unrelated mice. If the sender disappeared mid-press, we
+            // can't safely commit an action or keep intercepting pointer motion.
+            if device === Device.strange() || menu.press.device === Device.strange() {
+                cancelRadialMenu()
+                return kMFEventPassThroughRefusal
+            }
+            return kMFEventPassThroughApproval
+        }
+        radialMenu = nil
+        if result == .tap { return nil }
+        // A flick can finish before the hold timer. Consume its click just as
+        // the ordinary hold path would have done.
+        if !menu.press.gesture.isVisible {
+            TrialCounter.shared.handleUse()
+            handleButtonHasHadDirectEffect(device: device, button: button)
+            Modifiers.handleModificationHasBeenUsed()
+        }
+        if case .perform(let index) = result, let action = menu.menu.items[index].action {
+            Actions.executeActionArray([action], phase: kMFActionPhaseCombined)
+        }
+        return nil
     }
     
     
@@ -192,7 +274,7 @@ import Cocoa
         assert(isInitialized)
 
         /// Do stuff
-        if self.clickCycle.isActiveFor(device: device.uniqueID(), button: button) {
+        if self.clickCycle.isActiveFor(device: device, button: button) {
             self.clickCycle.kill()
         }
         if useButtonModifiers {
@@ -209,6 +291,10 @@ import Cocoa
         assert(isInitialized)
         /// Do stuff
         if self.clickCycle.isActiveFor(button: button) {
+            if radialMenu?.press.binding.button == button {
+                radialMenu?.cancel()
+                radialMenu = nil
+            }
             self.clickCycle.kill()
         }
     }

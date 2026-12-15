@@ -25,6 +25,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)addRowWithHelperPayload:(NSDictionary *)payload;
 - (IBAction)handleKeystrokeMenuItemSelected:(id)sender;
+- (IBAction)editRadialMenu:(id)sender;
 - (IBAction)updateTableAndWriteToConfig:(id _Nullable)sender;
 
 ///

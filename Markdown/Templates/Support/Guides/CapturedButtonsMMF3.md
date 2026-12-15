@@ -213,6 +213,8 @@ key: restoring.footer
 
 This way you can keep using the button's usual functionality, while also assigning *additional* functions to it in Mac Mouse Fix.
 
+If you assign **Radial Menu…** to the middle button’s **Hold** action, a quick tap sends a middle click automatically. A separate **Click** action takes priority. For apps that need a continuous middle-button drag, remove the middle-button mappings or put the menu on another button.
+
 ```
 comment: 
 ```

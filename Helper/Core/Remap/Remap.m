@@ -80,6 +80,7 @@ static void setRemaps(NSDictionary *remapsDict) {
         
     } else {
         
+        [Buttons cancelRadialMenu];
         /// Set
         _remaps = remapsDict;
         

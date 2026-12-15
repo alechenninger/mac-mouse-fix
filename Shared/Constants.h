@@ -186,6 +186,7 @@ typedef NSString*                                                       MFString
 #define kMFActionDictTypeKeyboardShortcut                               @"keyboardShortcut"
 #define kMFActionDictTypeSystemDefinedEvent                             @"systemDefinedEvent"
 #define kMFActionDictTypeMouseButtonClicks                              @"mouseButton"
+#define kMFActionDictTypeRadialMenu                                     @"radialMenu"
 #define kMFActionDictTypeAddModeFeedback                                @"addModeAction"
 
 // Variant keys

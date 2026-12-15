@@ -279,6 +279,18 @@ static NSArray *getOneShotEffectsTable(NSDictionary *rowDict) {
         },
     ].mutableCopy;
     
+    // The wheel needs the complete down/up pair. A click or an expired
+    // double-click level may already be over by the time its action fires.
+    if ([rowDict[kMFRemapsKeyTrigger][kMFButtonTriggerKeyDuration] isEqual:kMFButtonTriggerDurationHold]) {
+        BOOL configured = [selectedEffect[kMFActionDictKeyType] isEqual:kMFActionDictTypeRadialMenu];
+        [oneShotEffectsTable insertObject:@{
+            @"ui": MFLocalizedString(@"effect.radial-menu", @"Open the radial menu editor for this Hold mapping"),
+            @"tool": MFLocalizedString(@"effect.radial-menu.hint", @""),
+            @"dict": configured ? selectedEffect : RadialMenuEditor.defaultEffect,
+            @"radialMenuEntry": @YES
+        } atIndex:oneShotEffectsTable.count - 1];
+    }
+
     /// Insert button specific entry
     ///     Disabling this for now because I don't want to translate it and noone uses it.
     
@@ -586,6 +598,9 @@ static NSString *effectNameForRowDict(NSDictionary * _Nonnull rowDict) {
         
         if ([itemModel[@"keyCaptureEntry"] isEqual:@YES]) {
             i.action = @selector(handleKeystrokeMenuItemSelected:);
+        }
+        if ([itemModel[@"radialMenuEntry"] isEqual:@YES]) {
+            i.action = @selector(editRadialMenu:);
         }
         if ([itemModel[@"alternate"] isEqual:@YES]) {
             i.alternate = YES;

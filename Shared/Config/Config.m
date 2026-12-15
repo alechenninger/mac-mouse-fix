@@ -367,7 +367,8 @@ static void writeConfigToFile(void) {
     }
     
     NSError *serializeErr;
-    NSData *configData = [NSPropertyListSerialization dataWithPropertyList:self->_config format:NSPropertyListXMLFormat_v1_0 options:0 error:&serializeErr];
+    NSDictionary *stored = [MFRadialMenuConfig configForStorage:self->_config];
+    NSData *configData = [NSPropertyListSerialization dataWithPropertyList:stored format:NSPropertyListXMLFormat_v1_0 options:0 error:&serializeErr];
     if (serializeErr) {
         DDLogInfo("ERROR serializing configDictFromFile: %@", serializeErr);
     }
@@ -412,6 +413,7 @@ static NSDictionary *_Nullable _readDictPlist(NSURL *url, bool mutable, NSError 
         if (mutable  && !isclass(result, NSMutableDictionary)) *errPtr = mferror(NSCocoaErrorDomain, NSPropertyListReadCorruptError, @"Deserialized plist object from %@ is not a mutable dictionary. Is %@", url, [result class]);
     }
     if (!result || *errPtr) fail("Deserializing data at %@ failed with error %@. Result: %@", url, *errPtr, result);
+    if (mutable) [MFRadialMenuConfig restoreMappingsIn:result];
     
     return result;
     #undef fail

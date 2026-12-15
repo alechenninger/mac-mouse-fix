@@ -4,6 +4,13 @@
 - `Remaps` in `default_config.plist` should be empty.
     - It will be programmatically replaced with one of the `defaultRemaps`
 
+## Radial menus
+
+The app and helper treat a radial menu as a Hold effect in `Remaps`. Its eight items start at the top and run clockwise. Each item stores a preset identifier or a recorded shortcut and its display name.
+
+On disk, `RadialMenuConfig` moves these rows into an optional `RadialMenus` array in the same plist. Each entry keeps the original row and its index. This lets version 24 builds without the editor read all other mappings safely. Increasing the config version would cause those builds to reset the entire configuration on downgrade.
+
+When loading the file, an ordinary mapping with the same trigger and modifiers takes precedence. This preserves edits made in an older build. Saving after removing the last wheel omits `RadialMenus`.
 
 ## Version Changes
 

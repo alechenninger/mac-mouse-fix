@@ -23,6 +23,14 @@ import CoreGraphics
     override init() {
         super.init()
         initUserIsActive()
+        // Never apply a pending selection to a newly focused app or leave
+        // pointer tracking enabled after a release was lost during sleep.
+        for event in [NSWorkspace.didActivateApplicationNotification, NSWorkspace.willSleepNotification,
+                      NSWorkspace.screensDidSleepNotification] {
+            NSWorkspace.shared.notificationCenter.addObserver(forName: event, object: nil, queue: nil) { _ in
+                mfrun(IOThread.runLoop()) { Buttons.cancelRadialMenu() }
+            }
+        }
         mfrun(IOThread.runLoop()) { /// [Sep 2026] Can't call non-deferred since it causes HelperState.shared -> HelperState.init -> HelperState.shared recursion which deadlocks or whatever. Been this way before [Sep 2026] 'No more dispatch queues' refactor, so should be fine.
             SwitchMaster_HelperStateChanged();
         }

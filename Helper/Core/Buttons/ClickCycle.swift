@@ -50,6 +50,7 @@ fileprivate struct ClickCycleState: Hashable {
     var button: ButtonNumber
     var pressState: ButtonPressState
     var clickLevel: ClickLevel
+    var holdDelay: TimeInterval?
     //var isAlive: Bool { clickLevel > 0 }
     var downTimer = Timer()
     var upTimer = Timer()
@@ -94,9 +95,11 @@ class ClickCycle: NSObject {
     
     /// Main interface (for Buttons.swift, which owns this [Sep 2026])
 
-    func isActiveFor(device: NSNumber, button: NSNumber) -> Bool { /// Think this is unused now that we moved ButtonModifiers away from using Device
+    func isActiveFor(device: Device, button: NSNumber) -> Bool {
         guard let state = state else { return false }
-        return state.device.uniqueID() == device && state.button == ButtonNumber(truncating: button)
+        // Match the same Device as handleClick. The fallback mouse used for
+        // events with no HID sender doesn't have a hardware ID.
+        return state.device == device && state.button == ButtonNumber(truncating: button)
     }
     func isActiveFor(button: NSNumber) -> Bool {
         guard let state = state else { return false }
@@ -104,10 +107,15 @@ class ClickCycle: NSObject {
     }
 
     func cancelPress(device: Device, button: NSNumber) {
-        if isActiveFor(device: device.uniqueID(), button: button) {
+        if isActiveFor(device: device, button: button) {
             kill()
         }
         notifyRelease(for: ButtonNumber(truncating: button))
+    }
+
+    /// A press can opt into a faster reveal without changing other gestures.
+    func setHoldDelay(_ delay: TimeInterval) {
+        state?.holdDelay = delay
     }
 
     private func notifyRelease(for button: ButtonNumber) {
@@ -166,6 +174,7 @@ class ClickCycle: NSObject {
             
             if mouseDown {
                 var c: [UnconditionalReleaseCallback] = []
+                state?.holdDelay = nil
                 triggerCallback(.press, state!.clickLevel, device, button, &c)
                 if !c.isEmpty {
                     releaseCallbacks[button, default: []].append(contentsOf: c)
@@ -229,7 +238,8 @@ class ClickCycle: NSObject {
                 /// mouseDown
                 state?.upTimer.invalidate()
                 assertRunLoop(IOThread.runLoop())
-                state?.downTimer = Timer.mf_scheduledTimer(withTimeInterval: 0.25, mode: .common, block: { timer in
+                let delay = state?.holdDelay ?? 0.25
+                state?.downTimer = Timer.mf_scheduledTimer(withTimeInterval: delay, mode: .common, block: { timer in
                     /// Callback
                     if self.state == nil { return } /// [Oct 2026] Just saw this be nil and crash right after launching. Didn't look into what happened. Must be rare.
                     var c: [UnconditionalReleaseCallback] = []

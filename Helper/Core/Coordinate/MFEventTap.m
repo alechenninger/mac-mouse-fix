@@ -316,6 +316,10 @@ NSString *CGEventMaskDescription(CGEventMask eventMask) {
         /// Handle special events
         if (cgEventType == kCGEventTapDisabledByTimeout || cgEventType == kCGEventTapDisabledByUserInput) {
             _DDLogDebug("cgTap '%{public}@' was disabled by %{public}@", CGTapIDDescription(tapID), cgEventType == kCGEventTapDisabledByTimeout ? @"timeout. Re-enabling." : @"user input.");
+            if (tapID == kCGTapID_Sensor || tapID == kCGTapID_OtherMouseButton) {
+                // Observers may disable a listener, so notify outside the tap lock.
+                [NSNotificationCenter.defaultCenter postNotificationName:kMFPointerInputInterrupted object:nil];
+            }
             if (cgEventType == kCGEventTapDisabledByTimeout) {
                 _lockScope(&_cgTapDataLock);
                 if (_cgTapData[tapID].enabled) CGEventTapEnable(_cgTapData[tapID].tap, true);
